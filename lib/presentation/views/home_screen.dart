@@ -3,8 +3,10 @@ import '../viewmodels/home_viewmodel.dart';
 import '../widgets/event_card.dart';
 import 'event_detail_screen.dart';
 import 'filter_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
+  static const String routeName = '/';
   const HomeScreen({super.key});
 
   @override
@@ -41,8 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {
-              // Navegación PushNamed: Ideal para rutas constantes y globales
-              Navigator.pushNamed(context, '/settings');
+                  Navigator.pushNamed(context, SettingsScreen.routeName);
             },
           ),
         ],
