@@ -11,8 +11,23 @@ class EventCard extends StatelessWidget {
     required this.onTap,
   });
 
+  bool get _isValid =>
+      event.title.isNotEmpty &&
+      event.description.isNotEmpty &&
+      event.imageUrl.isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
+    if (!_isValid) {
+      return const Card(
+        margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Text('Datos del evento incompletos'),
+        ),
+      );
+    }
+
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       clipBehavior: Clip.antiAlias,
@@ -40,16 +55,20 @@ class EventCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        event.title,
-                        style: Theme.of(context).textTheme.titleLarge,
+                      Expanded(
+                        child: Text(
+                          event.title,
+                          style: Theme.of(context).textTheme.titleLarge,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       Chip(
                         label: Text(
                           event.category,
                           style: const TextStyle(fontSize: 12),
                         ),
-                        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                        backgroundColor:
+                            Theme.of(context).colorScheme.primaryContainer,
                       ),
                     ],
                   ),
