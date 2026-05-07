@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'presentation/views/home_screen.dart';
-import 'presentation/views/settings_screen.dart';
+import 'core/routes/app_routes.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -18,12 +17,9 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
         appBarTheme: const AppBarTheme(centerTitle: true, elevation: 2),
       ),
-      // Configuración de Rutas Nombradas (PushNamed)
-      initialRoute: HomeScreen.routeName,
-      routes: {
-        HomeScreen.routeName: (context) => const HomeScreen(),
-        SettingsScreen.routeName: (context) => const SettingsScreen(),
-      },
+      initialRoute: AppRoutes.home,
+      routes: AppRoutes.routes,
+      onGenerateRoute: AppRoutes.onGenerateRoute,
     );
   }
 }

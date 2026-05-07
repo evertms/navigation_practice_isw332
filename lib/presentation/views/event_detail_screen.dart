@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../../domain/entities/event.dart';
 
 class EventDetailScreen extends StatelessWidget {
+  static const String routeName = '/detail';
   final Event event;
 
-  // Recibimos el objeto directamente: Type-Safe
   const EventDetailScreen({super.key, required this.event});
 
   @override
