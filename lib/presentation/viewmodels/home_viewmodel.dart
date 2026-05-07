@@ -1,32 +1,40 @@
 import 'package:flutter/material.dart';
 import '../../domain/entities/event.dart';
-import '../../data/repositories/mock_event_repository.dart';
+import '../../domain/usecases/get_events_usecase.dart';
 
 class HomeViewModel extends ChangeNotifier {
-  final MockEventRepository _repository = MockEventRepository();
-  
+  final GetEventsUseCase _getEventsUseCase;
+
   List<Event> _allEvents = [];
   List<Event> _filteredEvents = [];
   String? _selectedCategory;
   bool _isLoading = false;
+  String? _errorMessage;
 
   List<Event> get events => _filteredEvents;
   String? get selectedCategory => _selectedCategory;
   bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
 
-  HomeViewModel() {
+  HomeViewModel({required GetEventsUseCase getEventsUseCase})
+      : _getEventsUseCase = getEventsUseCase {
     fetchEvents();
   }
 
   Future<void> fetchEvents() async {
     _isLoading = true;
+    _errorMessage = null;
     notifyListeners();
 
-    _allEvents = await _repository.getEvents();
-    _applyFiltering();
-
-    _isLoading = false;
-    notifyListeners();
+    try {
+      _allEvents = await _getEventsUseCase.execute();
+      _applyFiltering();
+    } catch (e) {
+      _errorMessage = 'Error al cargar los eventos: $e';
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   void applyFilter(String? category) {
